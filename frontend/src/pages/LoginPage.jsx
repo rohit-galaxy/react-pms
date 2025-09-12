@@ -38,21 +38,24 @@ const LoginPage = () => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!$(formRef.current).valid()) return;
+  e.preventDefault();
+  if (!$(formRef.current).valid()) return;
 
-    try {
-      const response = await login({
-        email: formData.email,
-        password: formData.password
-      });
-      doLogin(response.data.user, response.data.access_token);
-      toast.success('Login successful!');
-      navigate('/');
-    } catch (err) {
-      toast.error('Invalid email or password.');
-    }
-  };
+  try {
+    const response = await login({
+      email: formData.email,
+      password: formData.password
+    });
+
+    // Let AuthContext handle saving to state + localStorage
+    doLogin(response.data.user, response.data.access_token);
+
+    toast.success('Login successful!');
+    navigate('/');
+  } catch (err) {
+    toast.error('Invalid email or password.');
+  }
+};
 
   return (
     <div className="row justify-content-center">
